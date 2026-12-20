@@ -24,10 +24,16 @@ const technologyByProject: Record<string, ProjectTechnology[]> = {
     { name: "Jest", reason: "Covers focused logic and component behaviour as the search experience changes." },
     { name: "Cypress", reason: "Checks the important browser journeys, from searching to opening a restaurant profile." },
   ],
-  "gym-quest": [
-    { name: "Next.js", reason: "Keeps the product UI, routes, and deployment surface in one focused application." },
-    { name: "Supabase", reason: "Handles authentication and persistence so the app can stay focused on the workout loop." },
-    { name: "shadcn/ui", reason: "Provides a small set of consistent UI building blocks for a product that is used repeatedly." },
+  heroweight: [
+    { name: "React Native", reason: "Runs the workout log, quests, and feed as a native app from one codebase." },
+    { name: "Expo", reason: "Provides routing, device features such as notifications and haptics, and the tooling to build the app." },
+    { name: "TypeScript", reason: "Keeps the app in step with the backend through types generated from the API contract." },
+    { name: "Tailwind CSS", reason: "Styles the app from one set of design tokens for the light and dark themes." },
+    { name: "Java", reason: "Gives the game rules and domain logic a strongly typed home." },
+    { name: "Spring Boot", reason: "Runs the API as one service, split into modules whose boundaries are checked by tests." },
+    { name: "PostgreSQL", reason: "Stores workouts, the XP ledger, and the events that modules use to communicate." },
+    { name: "Resend", reason: "Delivers the emailed codes for signing up and resetting a password." },
+    { name: "Jest", reason: "Covers the app's logic and components as the game grows." },
   ],
   vroff: [
     { name: "React", reason: "Supports the interactive dashboards, project cards, and product flows I contributed to." },
@@ -77,7 +83,7 @@ const technologyGroups: Array<{
   {
     label: "Frontend",
     description: "The parts users interact with directly.",
-    names: ["Next.js", "React", "TypeScript", "Tailwind CSS", "shadcn/ui", "Framer Motion"],
+    names: ["Next.js", "React", "React Native", "Expo", "TypeScript", "Tailwind CSS", "shadcn/ui", "Framer Motion"],
   },
   {
     label: "Backend",

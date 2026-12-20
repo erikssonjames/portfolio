@@ -183,13 +183,13 @@ export function FeaturedProjectCard({
               >
                 {liveDisabled ? (
                   <span className="inline-flex items-center">
-                    Live demo
+                    Visit website
                     <Globe className="ml-2 h-4 w-4" />
                     <span className="pointer-events-none absolute -inset-1 -z-10 rounded-xl bg-yellow-400/20 blur-lg" />
                   </span>
                 ) : (
                   <a href={project.liveUrl} target="_blank" rel="noreferrer">
-                    Live demo
+                    Visit website
                     <Globe className="ml-2 h-4 w-4" />
                     <span className="pointer-events-none absolute -inset-1 -z-10 rounded-xl bg-yellow-400/20 blur-lg" />
                   </a>

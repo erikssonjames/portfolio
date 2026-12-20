@@ -2,10 +2,10 @@ import { mkdir } from "node:fs/promises"
 import path from "node:path"
 import { chromium } from "playwright"
 
-const url = process.argv[2] ?? "https://gymquest.jameseriksson.com/"
+const url = process.argv[2] ?? "https://heroweight.jameseriksson.com/"
 const outputPath = path.resolve(
   process.cwd(),
-  process.argv[3] ?? "public/previews/gym-quest.png"
+  process.argv[3] ?? "public/previews/heroweight.png"
 )
 
 await mkdir(path.dirname(outputPath), { recursive: true })
@@ -17,6 +17,8 @@ try {
     viewport: { width: 1440, height: 900 },
     deviceScaleFactor: 1,
     colorScheme: "dark",
+    // The style tag below is otherwise refused by sites with a strict CSP.
+    bypassCSP: true,
   })
 
   page.setDefaultNavigationTimeout(60_000)

@@ -26,7 +26,7 @@ All three link fields are optional. Use complete URLs, including `https://`.
 Provide a `stack` array containing every notable technology used in the project. The current allowed labels are:
 
 ```text
-Next.js, React, TypeScript, Python, NoSQL, Java, Spring Boot, RabbitMQ,
+Next.js, React, React Native, Expo, TypeScript, Python, NoSQL, Java, Spring Boot, RabbitMQ,
 Supabase, PostgreSQL, shadcn/ui, Strapi, Shopify, Resend, Tailwind CSS,
 Framer Motion, Jest, Cypress
 ```

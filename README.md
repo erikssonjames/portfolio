@@ -68,7 +68,7 @@ npm run dev
 
 ### Capture the featured project preview
 
-The featured Gym Quest card uses a locally stored Playwright screenshot so it does not depend on a third-party image proxy:
+The featured HeroWeight card uses a locally stored Playwright screenshot so it does not depend on a third-party image proxy:
 
 ```bash
 npx playwright install chromium

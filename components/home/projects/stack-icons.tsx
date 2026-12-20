@@ -3,6 +3,7 @@ import { ArrowUpRight } from "lucide-react"
 import {
   siFramer,
   siCypress,
+  siExpo,
   siJest,
   siNextdotjs,
   siMongodb,
@@ -49,6 +50,17 @@ const stackMetaMap: Record<StackLabel, StackMeta> = {
     href: "https://react.dev/",
     description: "JavaScript library for building component-driven user interfaces.",
   },
+  "React Native": {
+    icon: siReact,
+    href: "https://reactnative.dev/",
+    description: "Framework for building native iOS and Android apps with React.",
+  },
+  Expo: {
+    icon: siExpo,
+    href: "https://expo.dev/",
+    description: "Platform and tooling for building, shipping, and updating React Native apps.",
+    needsLightInset: true,
+  },
   TypeScript: {
     icon: siTypescript,
     href: "https://www.typescriptlang.org/",
@@ -68,6 +80,7 @@ const stackMetaMap: Record<StackLabel, StackMeta> = {
     icon: siOpenjdk,
     href: "https://openjdk.org/",
     description: "Mature, high-performance programming language for backend services.",
+    needsLightInset: true,
   },
   "Spring Boot": {
     icon: siSpringboot,

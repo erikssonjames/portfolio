@@ -3,6 +3,8 @@ export type ProjectStatus = "DONE" | "IN_PRODUCTION" | "UNAVAILABLE"
 export type StackLabel =
   | "Next.js"
   | "React"
+  | "React Native"
+  | "Expo"
   | "TypeScript"
   | "Python"
   | "NoSQL"
@@ -134,75 +136,86 @@ export const allProjects: ProjectType[] = [
     ],
   },
   {
-    slug: "gym-quest",
-    title: "Gym Quest - Gamified Training Tracker",
-    headline: "A social workout tracker designed to turn consistency into a game loop.",
+    slug: "heroweight",
+    title: "HeroWeight - Gamified Strength Training",
+    headline: "A strength-training log you play: log your sets, earn XP, finish quests, and climb from Novice to Legend.",
     description:
-      "A social, game-like workout tracker that turns gym progress into quests, streaks, and shared milestones, making consistency feel fun.",
-    stack: ["Next.js", "Supabase", "shadcn/ui"],
-    liveUrl: "https://gymquest.jameseriksson.com/",
-    repoUrl: "https://github.com/erikssonjames/gym-quest",
-    healthCheckUrl: "https://gymquest.jameseriksson.com/",
+      "A mobile workout log turned into a game. Every set trains one of four skills and earns XP towards levels and ranks, with quests, weekly streaks, and video-verified leaderboards along the way. Coming to iPhone.",
+    stack: [
+      "React Native",
+      "Expo",
+      "TypeScript",
+      "Tailwind CSS",
+      "Java",
+      "Spring Boot",
+      "PostgreSQL",
+      "Resend",
+      "Jest",
+    ],
+    liveUrl: "https://heroweight.jameseriksson.com/",
+    repoUrl: "https://github.com/erikssonjames/heroweight",
+    healthCheckUrl: "https://heroweight.jameseriksson.com/",
     status: "IN_PRODUCTION",
-    role: "Personal project: built the product UI, auth and persistence integration, and deployment.",
+    role: "Personal project: designed and built the mobile app, backend, landing page, and deployment.",
     featured: true,
-    previewImage: "/previews/gym-quest.png",
+    previewImage: "/previews/heroweight.png",
     planning: [
-      "Frame the product around daily motivation, not just exercise logging, so the core loop feels rewarding before advanced features land.",
-      "Prioritize progression systems early: quests, streaks, and milestones needed to feel coherent before polishing edge-case screens.",
-      "Keep the stack lean enough to move quickly, with Supabase handling auth and persistence while Next.js drives the product surface."
+      "Make showing up and training consistently feel rewarding, the way progress in a game does, without getting in the way of logging a set.",
+      "Treat poor reception as normal in a gym: a workout has to be loggable offline and sync safely afterwards.",
+      "Keep the backend a single service with enforced module boundaries, since several services would cost one developer and one small server more than they return."
     ],
     timeline: [
       {
-        phase: "Discovery",
-        focus: "Define what makes a workout tracker feel game-like instead of administrative.",
-        output: "A core loop centered on quests, streaks, and shared progress."
+        phase: "Foundation",
+        focus: "Set up the mobile app, the API, and the path to production before building features.",
+        output: "A walking skeleton with CI, versioning, and automatic deployment to a home k3s cluster."
       },
       {
-        phase: "Product framing",
-        focus: "Map the first meaningful user journey from onboarding to logging workouts to checking progress.",
-        output: "A compact MVP scope with social motivation and progression as the headline value."
+        phase: "Core training loop",
+        focus: "Build accounts, the exercise catalog, workout logging, and the progression rules.",
+        output: "Offline-first logging that pays XP into four skills, with levels and eleven ranks."
       },
       {
-        phase: "Build and iteration",
-        focus: "Ship the tracker flow, connect persistence, and refine the experience so the full solution feels coherent in use.",
-        output: "A production-facing app that feels cohesive rather than feature-stuffed."
+        phase: "Game and community",
+        focus: "Give players reasons to return and people to train alongside.",
+        output: "Daily and weekly quests, badges, personal records, leaderboards, following, and a feed."
       },
       {
-        phase: "Stabilization",
-        focus: "Tune health checks, polish states, and reduce friction in repeated use.",
-        output: "A more dependable product experience for regular return visits."
+        phase: "Launch preparation",
+        focus: "Prepare the service and the app for real players.",
+        output: "Monitoring, backups with restore checks, data export and deletion, and a public landing page."
       }
     ],
     sections: [
       {
-        title: "Planning priorities",
+        title: "A game that respects training",
         items: [
-          "The first planning pass focused on habit formation. If the app did not reinforce momentum, the rest of the product would feel cosmetic.",
-          "Feature decisions were filtered through one question: does this make returning tomorrow feel easier or more exciting?",
-          "The implementation leaned toward quick iteration loops so product language and interaction design could evolve together."
+          "Push, pull, legs, and core each have a level of their own, so progress reflects what a player actually trains.",
+          "Streaks count weeks instead of days, because rest days are part of training and should not break them.",
+          "Each set is filled in with what the player did last time, so most of them take a single tap to log."
         ]
       },
       {
-        title: "Build decisions",
+        title: "Built to work offline",
         items: [
-          "Next.js provided a fast way to iterate on the application flow, route structure, and delivery surface in one place.",
-          "Supabase covered the backend foundation cleanly enough to keep attention on the core problem, product flow, and reliability.",
-          "The stack gave enough flexibility to shape the product around user needs without overengineering the foundation."
+          "The phone creates the ids for workouts and sets, and the API accepts the same write more than once, so retries are safe.",
+          "Workouts in progress are kept on the phone and synced through a queue when the connection returns."
         ]
       },
       {
-        title: "What mattered most",
+        title: "Progress you can trust",
         items: [
-          "The most important outcome was making progress feel visible and motivating, not buried in tables or logs.",
-          "That meant shaping copy, state feedback, and progression cues with as much care as the actual data model."
+          "XP is an append-only ledger, so every total can be explained by the rows behind it.",
+          "Workouts are checked for plausibility before they pay XP, and unlikely ones are held for a person to review.",
+          "Leaderboard places require a video of the set, checked against a written standard.",
+          "Backend modules communicate through domain events stored in PostgreSQL, so a failed step can be retried without losing work."
         ]
       }
     ],
     nextSteps: [
-      "Expand the social layer with shared challenges and group milestones.",
-      "Add richer performance history so long-term progress feels as rewarding as daily streaks.",
-      "Refine onboarding to tailor the quest system to different training styles."
+      "Walk through every user flow and test the app on real phones.",
+      "Run a beta and release on the App Store.",
+      "Explore an Android release once the iPhone version has settled."
     ]
   },
   {
